@@ -6,7 +6,6 @@ import math
 import os
 import pickle
 import sys
-import tmpcache
 import time
 import torch
 import torch.nn as nn
@@ -17,11 +16,11 @@ from speechdata import SubsetSequentialSampler
 from speechdata import SpeechHDF5Dataset
 import model
 from torch.autograd import Variable
-from get_para import get_parameters
+
 
 def get_data_loaders():
     heldData = cfg.heldData
     hldD = SpeechHDF5Dataset(heldData,cfg.seqN)
     hldS = SubsetSequentialSampler(hldD.nonoverlapping())
-    hldLoader = DataLoader(hldD,batch_size=cfg.batchN,sampler=hldS,num_workers=1,pin_memory=True)
+    hldLoader = DataLoader(hldD,batch_size=cfg.batchN,sampler=hldS,num_workers=7,pin_memory=True)
     return hldLoader

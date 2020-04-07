@@ -5,7 +5,6 @@ import torch.nn as nn
 import logging
 import time
 from torch.autograd import Variable
-from get_para import get_parameters
 class RNNModel(nn.Module):
     def __init__(self,type_,inN,hidN,rnnN,projN,outN,clip=0.0,
                  dropout=0.0,initscale=1.0):
