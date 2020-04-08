@@ -76,10 +76,9 @@ def crunch(surf_file, net, w, s, d, dataloader, loss_key, acc_key, comm, rank, a
         using MPI reduce.
     """
     if(rank == 0):
-        time.sleep(1)
         f = h5py.File(surf_file, 'r+')
     else:
-        
+        time.sleep(5) 
         f = h5py.File(surf_file, 'r')
     
     losses, accuracies = [], []
