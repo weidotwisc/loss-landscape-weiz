@@ -1,5 +1,5 @@
 import argparse
-import cfg
+import swb.cfg as cfg
 import h5py
 import logging
 import math
@@ -11,10 +11,10 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from speechdata import scramble
-from speechdata import SubsetSequentialSampler
-from speechdata import SpeechHDF5Dataset
-import model
+from swb.speechdata import scramble
+from swb.speechdata import SubsetSequentialSampler
+from swb.speechdata import SpeechHDF5Dataset
+import swb.model
 from torch.autograd import Variable
 
 

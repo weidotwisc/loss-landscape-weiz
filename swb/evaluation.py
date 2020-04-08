@@ -26,6 +26,7 @@ from torch.autograd.variable import Variable
 #        device='cuda:0', grad_fn=<AddmmBackward>)
 
 def eval_loss(net, criterion, source, use_cuda=True):
+    net.cuda()
     net.eval()
     loss = 0.0
     count = 0.0
