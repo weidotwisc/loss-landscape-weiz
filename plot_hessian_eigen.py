@@ -187,7 +187,7 @@ if __name__ == '__main__':
     #--------------------------------------------------------------------------
     # Load models and extract parameters
     #--------------------------------------------------------------------------
-    net = model_loader.load(args.dataset, args.model, args.model_file)
+    net = model_loader.load(args.dataset, args.model, args.model_file) # weiz 2020-04-015 add swb300 data and model support
     w = net_plotter.get_weights(net) # initial parameters
     s = copy.deepcopy(net.state_dict()) # deepcopy since state_dict are references
     if args.ngpu > 1:
@@ -227,7 +227,7 @@ if __name__ == '__main__':
     trainloader, testloader = dataloader.load_dataset(args.dataset, args.datapath,
                                 args.batch_size, args.threads, args.raw_data,
                                 args.data_split, args.split_idx,
-                                args.trainloader, args.testloader)
+                                args.trainloader, args.testloader) # weiz 2020-04-15 added support for swb300, in the swb case, just return the hld loader 
 
     #--------------------------------------------------------------------------
     # Start the computation
