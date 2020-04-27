@@ -118,7 +118,7 @@ if __name__ == '__main__':
     parser.add_argument('--batch_size', default=128, type=int, help='minibatch size')
 
     # data parameters
-    parser.add_argument('--dataset', default='cifar10', help='cifar10 | imagenet')
+    parser.add_argument('--dataset', default='cifar10', help='cifar10 | imagenet|swb300|cifar') # weiz 2020-04-27 swb, cifar
     parser.add_argument('--datapath', default='cifar10/data', metavar='DIR', help='path to the dataset')
     parser.add_argument('--raw_data', action='store_true', default=False, help='no data preprocessing')
     parser.add_argument('--data_split', default=1, type=int, help='the number of splits for the dataloader')
@@ -188,7 +188,7 @@ if __name__ == '__main__':
     #--------------------------------------------------------------------------
     # Load models and extract parameters
     #--------------------------------------------------------------------------
-    net = model_loader.load(args.dataset, args.model, args.model_file) # weiz 2020-04-015 add swb300 data and model support
+    net = model_loader.load(args.dataset, args.model, args.model_file) # weiz 2020-04-015 add swb300 data and model support, 2020-04-27 cifar
     w = net_plotter.get_weights(net) # initial parameters
     s = copy.deepcopy(net.state_dict()) # deepcopy since state_dict are references
     if args.ngpu > 1:
@@ -228,7 +228,8 @@ if __name__ == '__main__':
     trainloader, testloader = dataloader.load_dataset(args.dataset, args.datapath,
                                 args.batch_size, args.threads, args.raw_data,
                                 args.data_split, args.split_idx,
-                                args.trainloader, args.testloader) # weiz 2020-04-15 added support for swb300, in the swb case, just return the hld loader 
+                                args.trainloader, args.testloader) # weiz 2020-04-15 added support for swb300, in the swb case, just return the hld loader
+                                                                                    # weiz 2020-04-27 cifar  
 
     #--------------------------------------------------------------------------
     # Start the computation
