@@ -81,6 +81,9 @@ def load_dataset(dataset='cifar10', datapath='cifar10/data', batch_size=128, \
     elif dataset =='swb300' :# weiz 2020-04-06
         train_loader = swb.dataloader.get_data_loaders()
         test_loader = train_loader
+    elif dataset=='cifar': # weiz 2020-04-27
+        train_batch_size=256
+        train_loader,test_loader = cifar.dataloader.get_data_loaders(train_batch_size)
     return train_loader, test_loader
 
 

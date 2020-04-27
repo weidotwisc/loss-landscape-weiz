@@ -126,6 +126,8 @@ def crunch(surf_file, net, w, s, d, dataloader, loss_key, acc_key, comm, rank, a
             loss, acc = evaluation.eval_loss(net, criterion, dataloader, args.cuda)
         elif(args.dataset == 'swb300'):
             loss, acc = swb.evaluation.eval_loss(net, criterion, dataloader, args.cuda) # weiz 2020-04-06
+        elif(args.dataset=='cifar'): # weiz 2020-04-27
+            loss, acc = cifar.evaluation.eval_loss(net, criterion, testloader)
         loss_compute_time = time.time() - loss_start
 
         # Record the result in the local array
@@ -172,7 +174,7 @@ if __name__ == '__main__':
     parser.add_argument('--batch_size', default=128, type=int, help='minibatch size')
 
     # data parameters
-    parser.add_argument('--dataset', default='cifar10', help='cifar10 | imagenet|swb300') # weiz 2020-04-06 add swb300 support
+    parser.add_argument('--dataset', default='cifar10', help='cifar10 | imagenet|swb300|cifar') # weiz 2020-04-06 add swb300 support, 2020-04-27 cifar support
     parser.add_argument('--datapath', default='cifar10/data', metavar='DIR', help='path to the dataset')
     parser.add_argument('--raw_data', action='store_true', default=False, help='no data preprocessing')
     parser.add_argument('--data_split', default=1, type=int, help='the number of splits for the dataloader')
