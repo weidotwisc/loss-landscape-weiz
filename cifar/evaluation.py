@@ -6,7 +6,6 @@ import time
 import os
 import sys
 import argparse
-import cfg
 import cifar.dataloader
 import cifar.model_loader
 import cifar.ckpt
@@ -26,7 +25,7 @@ def eval_loss(net, criterion, testloader):
             _, predicted = outputs.max(1)
             total += targets.size(0)
             correct += predicted.eq(targets).sum().item()
-            if(cfg.rank == 0 and False):
+            if(True):
                 print('[%d/%d]Loss: %.3f | Acc: %.3f%% (%d/%d)'
                       % (batch_idx+1, len(testloader), test_loss/(batch_idx+1), 100.*correct/total, correct, total))
                 

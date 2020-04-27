@@ -24,6 +24,7 @@ import model_loader
 import scheduler
 import mpi4pytorch as mpi
 import swb.evaluation
+import cifar.evaluation
 def name_surface_file(args, dir_file):
     # skip if surf_file is specified in args
     if args.surf_file:
@@ -137,6 +138,7 @@ def crunch(surf_file, net, w, s, d, dataloader, loss_key, acc_key, comm, rank, a
         # Send updated plot data to the master node
         syc_start = time.time()
         losses     = mpi.reduce_max(comm, losses)
+        print(losses)
         accuracies = mpi.reduce_max(comm, accuracies)
         syc_time = time.time() - syc_start
         total_sync += syc_time

@@ -5,6 +5,7 @@ import os
 import numpy as np
 import argparse
 import swb.dataloader
+import cifar.dataloader
 def get_relative_path(file):
     script_dir = os.path.dirname(__file__)  # <-- absolute dir the script is in
     return os.path.join(script_dir, file)

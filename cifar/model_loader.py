@@ -1,7 +1,7 @@
 import os
 import sys
 import torch, torchvision
-from models import  *
+from cifar.models import  *
 import cifar.ckpt
 
 def get_a_model(model_name):
@@ -40,7 +40,7 @@ def get_a_model(model_name):
 
 def load(model_name, ckpt_file_path):
     net = get_a_model(model_name)
-    ckpt.load_a_model(net,ckpt_file_path)
+    cifar.ckpt.load_a_model(net,ckpt_file_path)
     return net
     
     
