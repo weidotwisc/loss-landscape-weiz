@@ -85,6 +85,7 @@ def load_dataset(dataset='cifar10', datapath='cifar10/data', batch_size=128, \
     elif dataset=='cifar': # weiz 2020-04-27
         train_batch_size=256
         train_loader,test_loader = cifar.dataloader.get_data_loaders(train_batch_size)
+        train_loader = test_loader # weiz 2020-04-27 a hack to just use test loader to save plotting time
     return train_loader, test_loader
 
 
