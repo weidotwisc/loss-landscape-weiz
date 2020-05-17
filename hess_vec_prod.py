@@ -4,6 +4,7 @@ import numpy as np
 from torch import nn
 from torch.autograd import Variable
 from scipy.sparse.linalg import LinearOperator, eigsh
+import os
 
 ################################################################################
 #                              Supporting Functions
@@ -130,8 +131,10 @@ def eval_hess_vec_prod(vec, params, net, criterion, dataloader, use_cuda=False):
 
     net.eval()
     net.zero_grad() # clears grad for every parameter in the net
-
-    for batch_idx, (inputs, targets) in enumerate(dataloader):
+    weiz_skip = int(os.getenv('WEIZ_SKIP', 1))
+    for batch_idx, (inputs, targets) in enumerate(dataloader, start=1): # weiz 2020-05-16 start from 1
+        if(batch_idx % wei_skip !=0): # skip every wei_skip
+            continue
         inputs, targets = Variable(inputs), Variable(targets)
         if use_cuda:
             inputs, targets = inputs.cuda(), targets.cuda()

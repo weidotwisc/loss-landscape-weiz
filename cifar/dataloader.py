@@ -22,6 +22,6 @@ def get_data_loaders(train_bs):
     trainloader = torch.utils.data.DataLoader(trainset, batch_size=train_bs, shuffle=True, num_workers=2)
 
     testset = torchvision.datasets.CIFAR10(root='./data', train=False, download=True, transform=transform_test)
-    testloader = torch.utils.data.DataLoader(testset, batch_size=500, shuffle=False, num_workers=2)
+    testloader = torch.utils.data.DataLoader(testset, batch_size=200, shuffle=True, num_workers=2) # weiz changed to shuffle=True on 2020-05-16 so we can skip safely 
     
     return trainloader, testloader
