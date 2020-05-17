@@ -22,6 +22,9 @@ paramDir  = 'param'
 rank=0 #added by weiz 2020-02-07
 
 
-trainData = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/trn_300hr.hdf5'
-heldData  = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/hld_300hr.hdf5'
-indexFile = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/trn_300hr.idx'
+# trainData = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/trn_300hr.hdf5'
+# heldData  = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/hld_300hr.hdf5'
+# indexFile = '/mnt/glusterfs/GVolStrp1/userhomes/weiz/data/SPEECH/trn_300hr.idx'
+trainData = '/userhomes/weiz/data/SPEECH/trn_300hr.hdf5'
+heldData  = '/userhomes/weiz/data/SPEECH/hld_300hr.hdf5'
+indexFile = '/userhomes/weiz/data/SPEECH/trn_300hr.idx'
